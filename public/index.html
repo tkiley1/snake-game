@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🐍 Snake</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #0f2027, #000 70%);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #eafff0;
+  }
+  #app { text-align: center; padding: 1.5rem; }
+  h1 { font-size: 2.6rem; margin: 0 0 0.25rem; letter-spacing: 1px; }
+  .sub { color: #7fdb9a; margin-bottom: 1.5rem; font-size: 1rem; }
+
+  /* ── Intro screen ───────────────────────── */
+  #intro {
+    background: #0b1f16;
+    border: 1px solid #1f6b3e;
+    border-radius: 14px;
+    padding: 2rem 2.5rem;
+    max-width: 420px;
+    box-shadow: 0 0 40px rgba(31, 107, 62, 0.35);
+  }
+  #intro p { line-height: 1.6; color: #cdeedd; }
+  .controls {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1rem;
+    text-align: left;
+    margin: 1.25rem 0;
+    font-size: 0.95rem;
+  }
+  .controls kbd {
+    background: #16331f;
+    border: 1px solid #2d7a4b;
+    border-radius: 6px;
+    padding: 0.15rem 0.5rem;
+    font-family: inherit;
+    color: #9effbd;
+  }
+  button {
+    background: linear-gradient(135deg, #22a05a, #1c7a44);
+    border: none;
+    color: white;
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 0.75rem 2.2rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(34, 160, 90, 0.4);
+    transition: transform 0.15s ease;
+  }
+  button:hover { transform: translateY(-2px); }
+
+  /* ── Game screen ────────────────────────── */
+  #game { display: none; }
+  #hud {
+    display: flex;
+    justify-content: space-between;
+    width: 400px;
+    margin: 0 auto 0.6rem;
+    font-size: 1rem;
+    color: #9effbd;
+  }
+  canvas {
+    background: #0b1f16;
+    border: 2px solid #2d7a4b;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(31, 107, 62, 0.4);
+    image-rendering: pixelated;
+  }
+  #overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: rgba(0,0,0,0.65);
+    border-radius: 10px;
+  }
+  #overlay h2 { margin: 0 0 0.5rem; font-size: 1.8rem; }
+  .wrap { position: relative; display: inline-block; }
+  #hint { margin-top: 0.75rem; color: #7fdb9a; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <div id="app">
+    <h1>🐍 Snake</h1>
+    <div class="sub">a classic, reborn on your screen</div>
+
+    <div id="intro">
+      <p>Guide the snake around the board, eat the glowing orbs, and grow as long as you can without running into the walls or yourself.</p>
+      <div class="controls">
+        <kbd>↑ ↓ ← →</kbd><span>or <kbd>W A S D</kbd> — move</span>
+        <kbd>Space</kbd><span>pause / resume</span>
+        <kbd>R</kbd><span>restart after game over</span>
+      </div>
+      <button id="btn-play">▶ Play</button>
+    </div>
+
+    <div id="game">
+      <div id="hud">
+        <span>Score: <strong id="score">0</strong></span>
+        <span>Best: <strong id="best">0</strong></span>
+      </div>
+      <div class="wrap">
+        <canvas id="board" width="400" height="400"></canvas>
+        <div id="overlay">
+          <h2 id="overlay-title">Paused</h2>
+          <div id="hint">Press Space to resume</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/game.js"></script>
+</body>
+</html>
